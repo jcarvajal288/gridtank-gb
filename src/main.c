@@ -22,7 +22,7 @@ void init_gfx(void) {
 }
 
 void create_enemies(void) {
-    CardinalDirection pattern1[NUM_TURRET_TICKS] = {
+    CardinalDirection pattern1[8] = {
         NORTH,
         NORTH,
         EAST,
@@ -32,19 +32,15 @@ void create_enemies(void) {
         WEST,
         WEST
     };
-    add_turret(5, 5, pattern1);
+    add_turret(5, 5, pattern1, 8);
 
-    CardinalDirection pattern2[NUM_TURRET_TICKS] = {
+    CardinalDirection pattern2[4] = {
         EAST,
         EAST,
-        EAST,
-        EAST,
-        SOUTH,
-        SOUTH,
         SOUTH,
         SOUTH,
     };
-    add_turret(4, 1, pattern2);
+    add_turret(4, 1, pattern2, 4);
 
     TankDirection pattern3[NUM_TANK_TICKS] = {
         ROTATE_RIGHT,

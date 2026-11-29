@@ -11,7 +11,7 @@
 static Enemy enemies[MAX_ENEMIES];
 static uint8_t num_enemies = 0;
 
-void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern) {
+void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern, uint8_t pattern_size) {
     if (num_enemies >= MAX_ENEMIES) {
         return;
     }
@@ -19,11 +19,12 @@ void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern) {
     EnemyTurret turret = {
         .position = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
         .orientation = NORTH,
+        .pattern_size = pattern_size,
         .old_tick = 0xFF
     };
 
     if (pattern) {
-        for (uint8_t i = 0; i < NUM_TURRET_TICKS; i++) {
+        for (uint8_t i = 0; i < pattern_size; i++) {
             turret.pattern[i] = pattern[i];
         }
     }

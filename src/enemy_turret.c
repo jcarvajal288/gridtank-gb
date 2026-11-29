@@ -38,7 +38,7 @@ uint8_t draw_turret(EnemyTurret* turret, uint8_t sprite_index) {
 
 void update_turret(EnemyTurret* turret, uint8_t current_tick) {
     if (current_tick != turret->old_tick) {
-        turret->orientation = turret->pattern[current_tick % NUM_TURRET_TICKS];
+        turret->orientation = turret->pattern[current_tick % turret->pattern_size];
         turret->old_tick = current_tick;
     }
 }
