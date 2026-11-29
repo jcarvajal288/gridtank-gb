@@ -18,7 +18,8 @@ void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern) {
 
     EnemyTurret turret = {
         .position = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
-        .orientation = NORTH
+        .orientation = NORTH,
+        .old_tick = 0xFF
     };
 
     if (pattern) {
@@ -42,7 +43,8 @@ void add_tank(uint8_t x, uint8_t y, TankDirection* pattern) {
         .body_orientation = NORTH,
         .turret_orientation = NORTH,
         .movement_destination = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
-        .animation_frame_counter = 0
+        .animation_frame_counter = 0,
+        .old_tick = 0xFF
     };
 
     if (pattern) {

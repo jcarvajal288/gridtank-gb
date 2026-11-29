@@ -24,6 +24,7 @@ typedef struct {
     TankDirection pattern[NUM_TANK_TICKS];
     Point8 movement_destination;
     uint8_t animation_frame_counter;
+    uint8_t old_tick;
 } EnemyTank;
 
 

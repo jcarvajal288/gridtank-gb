@@ -210,8 +210,7 @@ void move_enemy_tank(EnemyTank* tank, uint8_t frame_counter) {
 
 
 void update_enemy_tank(EnemyTank* tank, uint8_t current_tick, uint8_t frame_counter) {
-    static uint8_t old_tick = 255;
-    if (old_tick != current_tick) {
+    if (tank->old_tick != current_tick) {
         switch(tank->pattern[current_tick % NUM_TANK_TICKS]) {
             case MOVE_FORWARD:
                 enemy_tank_move_forward(tank);
@@ -232,7 +231,7 @@ void update_enemy_tank(EnemyTank* tank, uint8_t current_tick, uint8_t frame_coun
                 enemy_tank_rotate_turret_right(tank);
                 break;
         }
-        old_tick = current_tick;
+        tank->old_tick = current_tick;
     }
     if (tank->position.x != tank->movement_destination.x || tank->position.y != tank->movement_destination.y) {
         move_enemy_tank(tank, frame_counter);
