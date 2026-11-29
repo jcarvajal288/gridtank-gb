@@ -34,7 +34,7 @@ void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern, uint8_t patter
     enemies[i].data.enemy_turret = turret;
 }
 
-void add_tank(uint8_t x, uint8_t y, TankDirection* pattern) {
+void add_tank(uint8_t x, uint8_t y, TankDirection* pattern, uint8_t pattern_size) {
     if (num_enemies >= MAX_ENEMIES) {
         return;
     }
@@ -43,13 +43,14 @@ void add_tank(uint8_t x, uint8_t y, TankDirection* pattern) {
         .position = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
         .body_orientation = NORTH,
         .turret_orientation = NORTH,
+        .pattern_size = pattern_size,
         .movement_destination = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
         .animation_frame_counter = 0,
         .old_tick = 0xFF
     };
 
     if (pattern) {
-        for (uint8_t i = 0; i < NUM_TANK_TICKS; i++) {
+        for (uint8_t i = 0; i < pattern_size; i++) {
             tank.pattern[i] = pattern[i];
         }
     }

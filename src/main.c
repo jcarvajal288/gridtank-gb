@@ -42,7 +42,7 @@ void create_enemies(void) {
     };
     add_turret(4, 1, pattern2, 4);
 
-    TankDirection pattern3[NUM_TANK_TICKS] = {
+    TankDirection pattern3[14] = {
         ROTATE_RIGHT,
         MOVE_FORWARD,
         MOVE_FORWARD,
@@ -57,10 +57,8 @@ void create_enemies(void) {
         ROTATE_RIGHT,
         MOVE_FORWARD,
         MOVE_FORWARD,
-        ROTATE_TURRET_RIGHT,
-        ROTATE_TURRET_LEFT,
     };
-    add_tank(6, 3, pattern3);
+    add_tank(6, 3, pattern3, 14);
 }
 
 void draw(void) {

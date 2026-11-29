@@ -211,7 +211,7 @@ void move_enemy_tank(EnemyTank* tank, uint8_t frame_counter) {
 
 void update_enemy_tank(EnemyTank* tank, uint8_t current_tick, uint8_t frame_counter) {
     if (tank->old_tick != current_tick) {
-        switch(tank->pattern[current_tick % NUM_TANK_TICKS]) {
+        switch(tank->pattern[current_tick % tank->pattern_size]) {
             case MOVE_FORWARD:
                 enemy_tank_move_forward(tank);
                 break;
