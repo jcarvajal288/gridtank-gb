@@ -2,6 +2,7 @@
 #include <gb/metasprites.h>
 #include <gbdk/emu_debug.h>
 
+#include "bullet.h"
 #include "enemy.h"
 #include "level.h"
 #include "input.h"
@@ -60,12 +61,16 @@ void create_enemies(void) {
         MOVE_FORWARD,
     };
     add_tank(6, 3, pattern3, 14);
+
+    Point8 bullet_position = { .x = 1, .y = 1 };
+    add_bullet(&bullet_position, SOUTH);
 }
 
 void draw(void) {
     uint8_t sprite_index = 0;
     sprite_index = draw_tank(sprite_index);
     sprite_index = draw_enemies(sprite_index);
+    sprite_index = draw_bullets(sprite_index);
     hide_sprites_range(sprite_index, MAX_HARDWARE_SPRITES);
 }
 
