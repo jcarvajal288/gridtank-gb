@@ -94,6 +94,7 @@ void main(void) {
             frame_counter = 0;
         }
         update_enemies(current_tick, frame_counter);
+        update_bullets();
 
         check_for_shot_at_tank();
 
