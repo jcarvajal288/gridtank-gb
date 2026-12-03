@@ -3,6 +3,7 @@
 #include "../res/bullet_sprite.h"
 
 #include "constants.h"
+#include <gbdk/emu_debug.h>
 
 #define BULLET_MOVEMENT_SPEED 3
 #define MAX_BULLETS 4
@@ -13,7 +14,6 @@ static Bullet bullets[MAX_BULLETS];
 static uint8_t num_bullets = 0;
 
 uint8_t init_bullet(uint8_t tile_index) {
-    OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
     set_sprite_data(tile_index, bullet_sprite_TILE_COUNT, bullet_sprite_tiles);
     bullet_tile_index = tile_index;
     return bullet_sprite_TILE_COUNT;
@@ -23,7 +23,7 @@ uint8_t init_bullet(uint8_t tile_index) {
 uint8_t draw_bullet(Bullet* bullet, uint8_t sprite_index) {
     uint8_t x = bullet->position.x;
     uint8_t y = bullet->position.y + 8;
-    move_sprite(sprite_index, x, y);
+    sprite_index += move_metasprite_ex(bullet_sprite_metasprites[0], bullet_tile_index, 0, sprite_index, x, y);
     return sprite_index + 1;
 }
 
@@ -49,8 +49,8 @@ void update_bullet(Bullet* bullet) {
 void add_bullet(Point8* position, CardinalDirection direction) {
     Bullet bullet;
     bullet.direction = direction;
-    bullet.position.x = position->x << HARDWARE_TILE_SIZE_EXP;
-    bullet.position.y = position->y << HARDWARE_TILE_SIZE_EXP;
+    bullet.position.x = position->x;
+    bullet.position.y = position->y;
     bullets[num_bullets++] = bullet;
 }
 

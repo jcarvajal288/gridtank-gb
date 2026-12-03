@@ -12,7 +12,6 @@
 static uint8_t enemy_tank_tile_index;
 
 uint8_t init_enemy_tank(uint8_t tile_index) {
-    OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
     set_sprite_data(tile_index, enemy_tank_body_TILE_COUNT, enemy_tank_body_tiles);
     set_sprite_data(tile_index + enemy_tank_body_TILE_COUNT, enemy_tank_turret_TILE_COUNT, enemy_tank_turret_tiles);
     enemy_tank_tile_index = tile_index;

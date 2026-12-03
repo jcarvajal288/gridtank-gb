@@ -10,7 +10,6 @@
 static uint8_t turret_tile_index = 0;
 
 uint8_t init_turret(uint8_t tile_index) {
-    OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
     set_sprite_data(tile_index, enemy_turret_TILE_COUNT, enemy_turret_tiles);
     turret_tile_index = tile_index;
     return enemy_turret_TILE_COUNT;

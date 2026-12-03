@@ -17,10 +17,13 @@ void init_gfx(void) {
     SPRITES_8x16;
     HIDE_WIN;
 
+    OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
+
     uint8_t tile_index = 0;
     tile_index += init_tank(tile_index);
     tile_index += init_turret(tile_index);
     tile_index += init_enemy_tank(tile_index);
+    tile_index += init_bullet(tile_index);
 }
 
 void create_enemies(void) {
@@ -62,7 +65,7 @@ void create_enemies(void) {
     };
     add_tank(6, 3, pattern3, 14);
 
-    Point8 bullet_position = { .x = 1, .y = 1 };
+    Point8 bullet_position = { .x = 16, .y = 16 };
     add_bullet(&bullet_position, SOUTH);
 }
 

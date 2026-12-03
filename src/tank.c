@@ -40,7 +40,6 @@ uint8_t init_tank(uint8_t tile_index) {
     global_position.x = 5 * TILE_SIZE;
     global_position.y = 7 * TILE_SIZE;
     movement_destination = global_position;
-    OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
     set_sprite_data(tile_index, tank_body_TILE_COUNT, tank_body_tiles);
     set_sprite_data(tank_body_TILE_COUNT, tank_turret_TILE_COUNT, tank_turret_tiles);
     tank_tile_index = tile_index;
