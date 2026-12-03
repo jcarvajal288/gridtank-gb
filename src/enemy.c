@@ -116,7 +116,9 @@ void check_for_shot_at_tank(void) {
     uint8_t tank_tile_x = tank_position->x >> HARDWARE_TILE_SIZE_EXP;
     uint8_t tank_tile_y = tank_position->y >> HARDWARE_TILE_SIZE_EXP;
     for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
-        if (enemy->type != TURRET) continue; // TODO: handle tank
+        if (enemy->type != TURRET) 
+            continue; // TODO: handle tank
+
         uint8_t enemy_tile_x = enemy->data.enemy_turret.position.x >> HARDWARE_TILE_SIZE_EXP;
         uint8_t enemy_tile_y = enemy->data.enemy_turret.position.y >> HARDWARE_TILE_SIZE_EXP;
         uint8_t enemy_orientation = enemy->data.enemy_turret.orientation;
