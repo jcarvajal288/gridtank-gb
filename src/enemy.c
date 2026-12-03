@@ -141,9 +141,7 @@ void check_for_shot_at_tank(void) {
         }
         if (tank_in_line_of_sight && line_clear(tank_tile_x, tank_tile_y, enemy_tile_x, enemy_tile_y)) {
             //destroy_tank();
-            EMU_printf("firing bullet\n");
             add_bullet(enemy_tile_x, enemy_tile_y, enemy_orientation);
         }
-        EMU_printf("\n");
     }
 }

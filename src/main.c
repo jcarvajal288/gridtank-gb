@@ -64,9 +64,6 @@ void create_enemies(void) {
         MOVE_FORWARD,
     };
     add_tank(6, 3, pattern3, 14);
-
-    // Point8 bullet_position = { .x = 16, .y = 16 };
-    // add_bullet(&bullet_position, SOUTH);
 }
 
 void draw(void) {
@@ -92,11 +89,11 @@ void main(void) {
         if (frame_counter >= GAME_TICK_FRAME_LENGTH) {
             current_tick++;
             frame_counter = 0;
+            check_for_shot_at_tank();
         }
         update_enemies(current_tick, frame_counter);
         update_bullets();
 
-        check_for_shot_at_tank();
 
         draw();
         vsync();

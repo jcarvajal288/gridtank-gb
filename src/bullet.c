@@ -49,8 +49,8 @@ void update_bullet(Bullet* bullet) {
 void add_bullet(uint8_t source_x, uint8_t source_y, CardinalDirection direction) {
     Bullet bullet;
     bullet.direction = direction;
-    bullet.position.x = source_x;
-    bullet.position.y = source_y;
+    bullet.position.x = source_x << HARDWARE_TILE_SIZE_EXP;
+    bullet.position.y = source_y << HARDWARE_TILE_SIZE_EXP;
     EMU_printf("adding bullet\n");
     bullets[num_bullets++] = bullet;
 }
