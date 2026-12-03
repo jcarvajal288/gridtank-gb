@@ -8,44 +8,47 @@
 #define ENEMY_TANK_SPEED 1
 #define ENEMY_TANK_ANIMATION_FRAME_COUNT 4
 #define ENEMY_TANK_ANIMATION_SPEED 3
-#define ENEMY_TANK_START_INDEX 48
-#define ENEMY_TANK_TURRET_START_INDEX ENEMY_TANK_START_INDEX + enemy_tank_body_TILE_COUNT
 
-void init_enemy_tank(void) {
+static uint8_t enemy_tank_tile_index;
+
+uint8_t init_enemy_tank(uint8_t tile_index) {
     OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
-    set_sprite_data(ENEMY_TANK_START_INDEX, enemy_tank_body_TILE_COUNT, enemy_tank_body_tiles);
-    set_sprite_data(ENEMY_TANK_TURRET_START_INDEX, enemy_tank_turret_TILE_COUNT, enemy_tank_turret_tiles);
+    set_sprite_data(tile_index, enemy_tank_body_TILE_COUNT, enemy_tank_body_tiles);
+    set_sprite_data(tile_index + enemy_tank_body_TILE_COUNT, enemy_tank_turret_TILE_COUNT, enemy_tank_turret_tiles);
+    enemy_tank_tile_index = tile_index;
+    return enemy_tank_body_TILE_COUNT + enemy_tank_turret_TILE_COUNT;
 }
 
 uint8_t draw_enemy_tank(EnemyTank* tank, uint8_t sprite_index) {
     uint8_t x = tank->position.x;
     uint8_t y = tank->position.y + 8;
+    uint8_t turret_start_index = enemy_tank_tile_index + enemy_tank_body_TILE_COUNT;
     switch(tank->turret_orientation) {
         case NORTH:
-            sprite_index += move_metasprite_ex(enemy_tank_turret_metasprites[0], ENEMY_TANK_TURRET_START_INDEX, 0, sprite_index, tank->position.x, tank->position.y + 8);
+            sprite_index += move_metasprite_ex(enemy_tank_turret_metasprites[0], turret_start_index, 0, sprite_index, tank->position.x, tank->position.y + 8);
             break;
         case EAST:
-            sprite_index += move_metasprite_ex(enemy_tank_turret_metasprites[1], ENEMY_TANK_TURRET_START_INDEX, 0, sprite_index, tank->position.x, tank->position.y + 8);
+            sprite_index += move_metasprite_ex(enemy_tank_turret_metasprites[1], turret_start_index, 0, sprite_index, tank->position.x, tank->position.y + 8);
             break;
         case SOUTH:
-            sprite_index += move_metasprite_flipy(enemy_tank_turret_metasprites[0], ENEMY_TANK_TURRET_START_INDEX, 0, sprite_index, tank->position.x, tank->position.y + 8);
+            sprite_index += move_metasprite_flipy(enemy_tank_turret_metasprites[0], turret_start_index, 0, sprite_index, tank->position.x, tank->position.y + 8);
             break;
         case WEST:
-            sprite_index += move_metasprite_flipx(enemy_tank_turret_metasprites[1], ENEMY_TANK_TURRET_START_INDEX, 0, sprite_index, tank->position.x, tank->position.y + 8);
+            sprite_index += move_metasprite_flipx(enemy_tank_turret_metasprites[1], turret_start_index, 0, sprite_index, tank->position.x, tank->position.y + 8);
             break;
     }
     switch(tank->body_orientation) {
         case NORTH:
-            sprite_index += move_metasprite_ex(enemy_tank_body_metasprites[tank->animation_frame_counter], ENEMY_TANK_START_INDEX, 0, sprite_index, x, y);
+            sprite_index += move_metasprite_ex(enemy_tank_body_metasprites[tank->animation_frame_counter], enemy_tank_tile_index, 0, sprite_index, x, y);
             break;
         case EAST:
-            sprite_index += move_metasprite_ex(enemy_tank_body_metasprites[tank->animation_frame_counter + 4], ENEMY_TANK_START_INDEX, 0, sprite_index, x, y);
+            sprite_index += move_metasprite_ex(enemy_tank_body_metasprites[tank->animation_frame_counter + 4], enemy_tank_tile_index, 0, sprite_index, x, y);
             break;
         case SOUTH:
-            sprite_index += move_metasprite_flipy(enemy_tank_body_metasprites[tank->animation_frame_counter], ENEMY_TANK_START_INDEX, 0, sprite_index, x, y);
+            sprite_index += move_metasprite_flipy(enemy_tank_body_metasprites[tank->animation_frame_counter], enemy_tank_tile_index, 0, sprite_index, x, y);
             break;
         case WEST:
-            sprite_index += move_metasprite_flipx(enemy_tank_body_metasprites[tank->animation_frame_counter + 4], ENEMY_TANK_START_INDEX, 0, sprite_index, x, y);
+            sprite_index += move_metasprite_flipx(enemy_tank_body_metasprites[tank->animation_frame_counter + 4], enemy_tank_tile_index, 0, sprite_index, x, y);
             break;
     }
     return sprite_index;

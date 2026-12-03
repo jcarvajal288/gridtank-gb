@@ -22,6 +22,8 @@ typedef enum {
 } State;
 State state = IDLE;
 
+static uint8_t tank_tile_index = 0;
+
 static Point8 global_position;
 static CardinalDirection body_orientation;
 static CardinalDirection movement_direction;
@@ -30,9 +32,24 @@ static Point8 movement_destination;
 static uint8_t animation_frame_counter;
 
 
+uint8_t init_tank(uint8_t tile_index) {
+    state = IDLE;
+    body_orientation = NORTH;
+    turret_orientation = NORTH;
+    animation_frame_counter = 0;
+    global_position.x = 5 * TILE_SIZE;
+    global_position.y = 7 * TILE_SIZE;
+    movement_destination = global_position;
+    OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
+    set_sprite_data(tile_index, tank_body_TILE_COUNT, tank_body_tiles);
+    set_sprite_data(tank_body_TILE_COUNT, tank_turret_TILE_COUNT, tank_turret_tiles);
+    tank_tile_index = tile_index;
+    return tank_body_TILE_COUNT + tank_turret_TILE_COUNT;
+}
+
+
 uint8_t draw_tank(uint8_t sprite_index) {
-    uint8_t body_start = 0;
-    uint8_t turret_start = tank_body_TILE_COUNT;
+    uint8_t turret_start = tank_tile_index + tank_body_TILE_COUNT;
     switch(turret_orientation) {
         case NORTH:
             sprite_index += move_metasprite_ex(tank_turret_metasprites[0], turret_start, 0, sprite_index, global_position.x, global_position.y + 8);
@@ -49,34 +66,20 @@ uint8_t draw_tank(uint8_t sprite_index) {
     }
     switch(body_orientation) {
         case NORTH:
-            sprite_index += move_metasprite_ex(tank_body_metasprites[animation_frame_counter], body_start, 0, sprite_index, global_position.x, global_position.y + 8);
+            sprite_index += move_metasprite_ex(tank_body_metasprites[animation_frame_counter], tank_tile_index, 0, sprite_index, global_position.x, global_position.y + 8);
             break;
         case EAST:
-            sprite_index += move_metasprite_ex(tank_body_metasprites[animation_frame_counter + 4], body_start, 0, sprite_index, global_position.x, global_position.y + 8);
+            sprite_index += move_metasprite_ex(tank_body_metasprites[animation_frame_counter + 4], tank_tile_index, 0, sprite_index, global_position.x, global_position.y + 8);
             break;
         case SOUTH:
-            sprite_index += move_metasprite_flipy(tank_body_metasprites[animation_frame_counter], body_start, 0, sprite_index, global_position.x, global_position.y + 8);
+            sprite_index += move_metasprite_flipy(tank_body_metasprites[animation_frame_counter], tank_tile_index, 0, sprite_index, global_position.x, global_position.y + 8);
             break;
         case WEST:
-            sprite_index += move_metasprite_flipx(tank_body_metasprites[animation_frame_counter + 4], body_start, 0, sprite_index, global_position.x, global_position.y + 8);
+            sprite_index += move_metasprite_flipx(tank_body_metasprites[animation_frame_counter + 4], tank_tile_index, 0, sprite_index, global_position.x, global_position.y + 8);
             break;
     }
     return sprite_index;
 }
-
-void init_tank(void) {
-    state = IDLE;
-    body_orientation = NORTH;
-    turret_orientation = NORTH;
-    animation_frame_counter = 0;
-    global_position.x = 5 * TILE_SIZE;
-    global_position.y = 7 * TILE_SIZE;
-    movement_destination = global_position;
-    OBP0_REG = DMG_PALETTE(DMG_DARK_GRAY, DMG_WHITE, DMG_LITE_GRAY, DMG_BLACK);
-    set_sprite_data(0, tank_body_TILE_COUNT, tank_body_tiles);
-    set_sprite_data(tank_body_TILE_COUNT, tank_turret_TILE_COUNT, tank_turret_tiles);
-}
-
 
 void start_move_forward(void) {
     switch(body_orientation) {

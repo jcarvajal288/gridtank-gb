@@ -5,7 +5,7 @@
 
 #include "point.h"
 
-void init_tank(void);
+uint8_t init_tank(uint8_t);
 uint8_t draw_tank(uint8_t);
 void update_tank(uint8_t);
 Point8* get_tank_position(void);

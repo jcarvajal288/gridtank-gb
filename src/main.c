@@ -16,9 +16,10 @@ void init_gfx(void) {
     SPRITES_8x16;
     HIDE_WIN;
 
-    init_tank();
-    init_turret();
-    init_enemy_tank();
+    uint8_t tile_index = 0;
+    tile_index += init_tank(tile_index);
+    tile_index += init_turret(tile_index);
+    tile_index += init_enemy_tank(tile_index);
 }
 
 void create_enemies(void) {

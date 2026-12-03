@@ -16,7 +16,7 @@ typedef struct {
 } EnemyTurret;
 
 
-void init_turret(void);
+uint8_t init_turret(uint8_t);
 uint8_t draw_turret(EnemyTurret*, uint8_t);
 void update_turret(EnemyTurret*, uint8_t);
 
