@@ -3,6 +3,7 @@
 #include <gbdk/emu_debug.h>
 #include <stdbool.h>
 
+#include "bullet.h"
 #include "level.h"
 #include "tank.h"
 
@@ -10,6 +11,7 @@
 
 static Enemy enemies[MAX_ENEMIES];
 static uint8_t num_enemies = 0;
+
 
 void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern, uint8_t pattern_size) {
     if (num_enemies >= MAX_ENEMIES) {
@@ -138,7 +140,10 @@ void check_for_shot_at_tank(void) {
             }
         }
         if (tank_in_line_of_sight && line_clear(tank_tile_x, tank_tile_y, enemy_tile_x, enemy_tile_y)) {
-            destroy_tank();
+            //destroy_tank();
+            EMU_printf("firing bullet\n");
+            add_bullet(enemy_tile_x, enemy_tile_y, enemy_orientation);
         }
+        EMU_printf("\n");
     }
 }

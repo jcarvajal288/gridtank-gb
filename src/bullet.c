@@ -46,11 +46,12 @@ void update_bullet(Bullet* bullet) {
 }
 
 
-void add_bullet(Point8* position, CardinalDirection direction) {
+void add_bullet(uint8_t source_x, uint8_t source_y, CardinalDirection direction) {
     Bullet bullet;
     bullet.direction = direction;
-    bullet.position.x = position->x;
-    bullet.position.y = position->y;
+    bullet.position.x = source_x;
+    bullet.position.y = source_y;
+    EMU_printf("adding bullet\n");
     bullets[num_bullets++] = bullet;
 }
 

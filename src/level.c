@@ -19,7 +19,7 @@ unsigned char get_tile_index(uint8_t x, uint8_t y) {
 }
 
 bool is_tile_clear_xy(uint8_t x, uint8_t y) {
-    unsigned char tile_index = get_tile_index(x, y);
+    unsigned char tile_index = get_tile_index(x - 1, y - 1);
     return tile_index == CLEAR_TILESET_TILE;
 }
 

@@ -65,8 +65,8 @@ void create_enemies(void) {
     };
     add_tank(6, 3, pattern3, 14);
 
-    Point8 bullet_position = { .x = 16, .y = 16 };
-    add_bullet(&bullet_position, SOUTH);
+    // Point8 bullet_position = { .x = 16, .y = 16 };
+    // add_bullet(&bullet_position, SOUTH);
 }
 
 void draw(void) {
