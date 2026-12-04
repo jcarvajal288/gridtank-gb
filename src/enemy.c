@@ -122,12 +122,19 @@ void check_for_shot_at_tank(void) {
     for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
         if (enemy->has_fired_this_tick) 
             continue; 
-        if (enemy->type != TURRET) 
-            continue; // TODO: handle tank
 
-        uint8_t enemy_tile_x = enemy->data.enemy_turret.position.x >> HARDWARE_TILE_SIZE_EXP;
-        uint8_t enemy_tile_y = enemy->data.enemy_turret.position.y >> HARDWARE_TILE_SIZE_EXP;
-        uint8_t enemy_orientation = enemy->data.enemy_turret.orientation;
+        uint8_t enemy_tile_x = 0;
+        uint8_t enemy_tile_y = 0;
+        uint8_t enemy_orientation = NORTH;
+        if (enemy->type == TURRET) {
+            enemy_tile_x = enemy->data.enemy_turret.position.x >> HARDWARE_TILE_SIZE_EXP;
+            enemy_tile_y = enemy->data.enemy_turret.position.y >> HARDWARE_TILE_SIZE_EXP;
+            enemy_orientation = enemy->data.enemy_turret.orientation;
+        } else if (enemy->type == TANK) {
+            enemy_tile_x = enemy->data.enemy_tank.position.x >> HARDWARE_TILE_SIZE_EXP;
+            enemy_tile_y = enemy->data.enemy_tank.position.y >> HARDWARE_TILE_SIZE_EXP;
+            enemy_orientation = enemy->data.enemy_tank.turret_orientation;
+        } else continue;
         
         bool tank_in_line_of_sight = false;
         if (tank_tile_x == enemy_tile_x) {
@@ -144,7 +151,6 @@ void check_for_shot_at_tank(void) {
             }
         }
         if (tank_in_line_of_sight && line_clear(tank_tile_x, tank_tile_y, enemy_tile_x, enemy_tile_y)) {
-            //destroy_tank();
             add_bullet(enemy_tile_x, enemy_tile_y, enemy_orientation);
             enemy->has_fired_this_tick = true;
         }
