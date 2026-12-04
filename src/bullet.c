@@ -11,9 +11,18 @@
 static uint8_t bullet_tile_index = 0;
 
 static Bullet bullets[MAX_BULLETS];
-static uint8_t num_bullets = 0;
+
 
 uint8_t init_bullet(uint8_t tile_index) {
+    for (uint8_t i = 0; i < MAX_BULLETS; i++) {
+        Bullet bullet;
+        bullet.active = false;
+        bullet.direction = NORTH;
+        bullet.position.x = 0;
+        bullet.position.y = 0;
+        bullets[i] = bullet;
+    }
+
     set_sprite_data(tile_index, bullet_sprite_TILE_COUNT, bullet_sprite_tiles);
     bullet_tile_index = tile_index;
     return bullet_sprite_TILE_COUNT;
@@ -43,29 +52,37 @@ void update_bullet(Bullet* bullet) {
             bullet->position.x -= BULLET_MOVEMENT_SPEED;
             break;
     }
-}
-
-
-void add_bullet(uint8_t source_x, uint8_t source_y, CardinalDirection direction) {
-    Bullet bullet;
-    bullet.direction = direction;
-    bullet.position.x = source_x << HARDWARE_TILE_SIZE_EXP;
-    bullet.position.y = source_y << HARDWARE_TILE_SIZE_EXP;
-    EMU_printf("adding bullet\n");
-    bullets[num_bullets++] = bullet;
-}
-
-
-void update_bullets(void) {
-    for(Bullet *bullet = bullets, *end = bullets + num_bullets; bullet < end; bullet++) { 
-        update_bullet(bullet);
+    if (bullet->position.x > 160 || bullet->position.y > 144) {
+        bullet->active = false;
     }
 }
 
 
+void add_bullet(uint8_t source_x, uint8_t source_y, CardinalDirection direction) {
+    for(Bullet *bullet = bullets, *end = bullets + MAX_BULLETS; bullet < end; bullet++) { 
+        if (!bullet->active) {
+            bullet->active = true;
+            bullet->direction = direction;
+            bullet->position.x = source_x << HARDWARE_TILE_SIZE_EXP;
+            bullet->position.y = source_y << HARDWARE_TILE_SIZE_EXP;
+            break;
+        }
+    }
+}
+
+
+void update_bullets(void) {
+    for(Bullet *bullet = bullets, *end = bullets + MAX_BULLETS; bullet < end; bullet++) { 
+        EMU_printf("%d", bullet->active);
+        if (bullet->active) update_bullet(bullet);
+    }
+    EMU_printf("\n");
+}
+
+
 uint8_t draw_bullets(uint8_t sprite_index) {
-    for(Bullet *bullet = bullets, *end = bullets + num_bullets; bullet < end; bullet++) { 
-        draw_bullet(bullet, sprite_index++);
+    for(Bullet *bullet = bullets, *end = bullets + MAX_BULLETS; bullet < end; bullet++) { 
+        if (bullet->active) draw_bullet(bullet, sprite_index++);
     }
     return sprite_index;
 }

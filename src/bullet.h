@@ -1,9 +1,12 @@
 #ifndef GT_BULLET_H
 #define GT_BULLET_H
 
+#include <stdbool.h>
+
 #include "point.h"
 
 typedef struct {
+    bool active;
     Point8 position;
     CardinalDirection direction;
 } Bullet;
