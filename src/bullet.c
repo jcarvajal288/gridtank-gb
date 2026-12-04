@@ -73,10 +73,8 @@ void add_bullet(uint8_t source_x, uint8_t source_y, CardinalDirection direction)
 
 void update_bullets(void) {
     for(Bullet *bullet = bullets, *end = bullets + MAX_BULLETS; bullet < end; bullet++) { 
-        EMU_printf("%d", bullet->active);
         if (bullet->active) update_bullet(bullet);
     }
-    EMU_printf("\n");
 }
 
 

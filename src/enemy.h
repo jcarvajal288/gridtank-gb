@@ -4,6 +4,8 @@
 #include "enemy_tank.h"
 #include "enemy_turret.h"
 
+#include <stdbool.h>
+
 typedef enum {
     TANK,
     TURRET,
@@ -15,6 +17,7 @@ typedef union {
 } EnemyUnion;
 
 typedef struct {
+    bool has_fired_this_tick;
     EnemyType type;
     EnemyUnion data;
 } Enemy;
@@ -25,5 +28,6 @@ void update_enemies(uint8_t, uint8_t);
 uint8_t draw_enemies(uint8_t);
 
 void check_for_shot_at_tank(void);
+void clear_enemy_shots(void);
 
 #endif

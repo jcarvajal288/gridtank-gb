@@ -89,11 +89,12 @@ void main(void) {
         if (frame_counter >= GAME_TICK_FRAME_LENGTH) {
             current_tick++;
             frame_counter = 0;
-            check_for_shot_at_tank();
+            clear_enemy_shots();
         }
         update_enemies(current_tick, frame_counter);
         update_bullets();
 
+        check_for_shot_at_tank();
 
         draw();
         vsync();

@@ -32,6 +32,7 @@ void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern, uint8_t patter
     }
 
     uint8_t i = num_enemies++;
+    enemies[i].has_fired_this_tick = false;
     enemies[i].type = TURRET;
     enemies[i].data.enemy_turret = turret;
 }
@@ -58,6 +59,7 @@ void add_tank(uint8_t x, uint8_t y, TankDirection* pattern, uint8_t pattern_size
     }
 
     uint8_t i = num_enemies++;
+    enemies[i].has_fired_this_tick = false;
     enemies[i].type = TANK;
     enemies[i].data.enemy_tank = tank;
 }
@@ -118,6 +120,8 @@ void check_for_shot_at_tank(void) {
     uint8_t tank_tile_x = tank_position->x >> HARDWARE_TILE_SIZE_EXP;
     uint8_t tank_tile_y = tank_position->y >> HARDWARE_TILE_SIZE_EXP;
     for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
+        if (enemy->has_fired_this_tick) 
+            continue; 
         if (enemy->type != TURRET) 
             continue; // TODO: handle tank
 
@@ -142,6 +146,13 @@ void check_for_shot_at_tank(void) {
         if (tank_in_line_of_sight && line_clear(tank_tile_x, tank_tile_y, enemy_tile_x, enemy_tile_y)) {
             //destroy_tank();
             add_bullet(enemy_tile_x, enemy_tile_y, enemy_orientation);
+            enemy->has_fired_this_tick = true;
         }
+    }
+}
+
+void clear_enemy_shots(void) {
+    for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
+        enemy->has_fired_this_tick = false;
     }
 }
