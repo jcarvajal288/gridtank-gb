@@ -120,8 +120,7 @@ void check_for_shot_at_tank(void) {
     uint8_t tank_tile_x = tank_position->x >> HARDWARE_TILE_SIZE_EXP;
     uint8_t tank_tile_y = tank_position->y >> HARDWARE_TILE_SIZE_EXP;
     for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
-        if (enemy->has_fired_this_tick) 
-            continue; 
+        if (enemy->has_fired_this_tick) continue; 
 
         uint8_t enemy_tile_x = 0;
         uint8_t enemy_tile_y = 0;
