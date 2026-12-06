@@ -3,6 +3,7 @@
 #include "../res/bullet_sprite.h"
 
 #include "constants.h"
+#include "tank.h"
 #include <gbdk/emu_debug.h>
 
 #define BULLET_MOVEMENT_SPEED 3
@@ -54,6 +55,21 @@ void update_bullet(Bullet* bullet) {
     }
     if (bullet->position.x > 160 || bullet->position.y > 144) {
         bullet->active = false;
+        bullet->position.x = 0;
+        bullet->position.y = 0;
+        return;
+    }
+
+    Point8* tank_position = get_tank_position();
+    uint8_t tank_tile_x = tank_position->x >> HARDWARE_TILE_SIZE_EXP;
+    uint8_t tank_tile_y = tank_position->y >> HARDWARE_TILE_SIZE_EXP;
+    uint8_t bullet_tile_x = bullet->position.x >> HARDWARE_TILE_SIZE_EXP;
+    uint8_t bullet_tile_y = bullet->position.y >> HARDWARE_TILE_SIZE_EXP;
+    if (bullet_tile_x == tank_tile_x && bullet_tile_y == tank_tile_y) {
+        bullet->active = false;
+        bullet->position.x = 0;
+        bullet->position.y = 0;
+        destroy_tank();
     }
 }
 
