@@ -7,6 +7,7 @@
 #include "level.h"
 #include "input.h"
 #include "tank.h"
+#include "tank_shell.h"
 
 
 void init_gfx(void) {
@@ -24,6 +25,7 @@ void init_gfx(void) {
     tile_index += init_turret(tile_index);
     tile_index += init_enemy_tank(tile_index);
     tile_index += init_bullet(tile_index);
+    tile_index += init_tank_shell(tile_index);
 }
 
 void create_enemies(void) {
@@ -71,6 +73,7 @@ void draw(void) {
     sprite_index = draw_tank(sprite_index);
     sprite_index = draw_enemies(sprite_index);
     sprite_index = draw_bullets(sprite_index);
+    sprite_index = draw_tank_shell(sprite_index);
     hide_sprites_range(sprite_index, MAX_HARDWARE_SPRITES);
 }
 
@@ -93,6 +96,7 @@ void main(void) {
         }
         update_enemies(current_tick, frame_counter);
         update_bullets();
+        update_tank_shell();
 
         check_for_shot_at_tank();
 

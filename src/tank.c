@@ -10,6 +10,7 @@
 #include "input.h"
 #include "level.h"
 #include "point.h"
+#include "tank_shell.h"
 
 #define TANK_SPEED 1
 #define ANIMATION_FRAME_COUNT 4
@@ -272,14 +273,18 @@ State handle_moving_state(uint8_t frame_counter) {
 
 
 void update_tank(uint8_t frame_counter) {
-    if (b_pressed() && state == IDLE) { // turret rotation
-        if (right_just_pressed()) {
-            rotate_turret_right();
-        } else if (left_just_pressed()) {
-            rotate_turret_left();
+    if (state == IDLE) {
+        if (b_pressed()) { 
+            if (right_just_pressed()) {
+                rotate_turret_right();
+            } else if (left_just_pressed()) {
+                rotate_turret_left();
+            }
+        } else if (a_just_pressed()) {
+            fire_tank_shell(global_position.x, global_position.y, turret_orientation);
+        } else {
+            state = handle_idle_state();
         }
-    } else if (state == IDLE) { // movement and turning
-        state = handle_idle_state();
     } else if (state == MOVING) {
         state = handle_moving_state(frame_counter);
     } else if (state == TURNING && no_direction_pressed()) {
