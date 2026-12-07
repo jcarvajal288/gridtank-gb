@@ -70,7 +70,13 @@ void add_tank(uint8_t x, uint8_t y, TankDirection* pattern, uint8_t pattern_size
 
 void destroy_enemy(Enemy* enemy) {
     enemy->is_alive = false;
-    // TODO: move position
+    if (enemy->type == TURRET) {
+        enemy->data.enemy_turret.position.x = 0;
+        enemy->data.enemy_turret.position.y = 0;
+    } else if (enemy->type == TANK) {
+        enemy->data.enemy_tank.position.x = 0;
+        enemy->data.enemy_tank.position.y = 0;
+    }
 }
 
 
