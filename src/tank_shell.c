@@ -84,3 +84,10 @@ void fire_tank_shell(uint8_t x, uint8_t y, CardinalDirection dir) {
 Point8* get_tank_shell_position(void) {
     return &position;
 }
+
+
+void destroy_tank_shell(void) {
+    active = false;
+    position.x = 0;
+    position.y = 0;
+}

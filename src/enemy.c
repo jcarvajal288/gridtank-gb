@@ -88,12 +88,14 @@ void update_enemies(uint8_t current_tick, uint8_t frame_counter) {
         if (enemy->type == TURRET) {
             if (in_same_tile(tank_shell_position, &enemy->data.enemy_turret.position)) {
                 destroy_enemy(enemy);
+                destroy_tank_shell();
             } else {
                 update_turret(&enemy->data.enemy_turret, current_tick);
             }
         } else if (enemy->type == TANK) {
             if (in_same_tile(tank_shell_position, &enemy->data.enemy_turret.position)) {
                 destroy_enemy(enemy);
+                destroy_tank_shell();
             } else {
                 update_enemy_tank(&enemy->data.enemy_tank, current_tick, frame_counter);
             }
