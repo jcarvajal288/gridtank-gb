@@ -25,3 +25,12 @@ CardinalDirection nearest_cardinal_to(Point8* start, Point8* end) {
         return WEST;
     }
 }
+
+
+bool in_same_tile(Point8* p1, Point8* p2) {
+    uint8_t p1x = p1->x >> HARDWARE_TILE_SIZE_EXP;
+    uint8_t p1y = p1->y >> HARDWARE_TILE_SIZE_EXP;
+    uint8_t p2x = p2->x >> HARDWARE_TILE_SIZE_EXP;
+    uint8_t p2y = p2->y >> HARDWARE_TILE_SIZE_EXP;
+    return p1x == p2x && p1y == p2y;
+}

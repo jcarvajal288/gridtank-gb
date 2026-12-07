@@ -79,3 +79,8 @@ void fire_tank_shell(uint8_t x, uint8_t y, CardinalDirection dir) {
         direction = dir;
     }
 }
+
+
+Point8* get_tank_shell_position(void) {
+    return &position;
+}

@@ -16,7 +16,9 @@ typedef union {
     EnemyTurret enemy_turret;
 } EnemyUnion;
 
+// TODO: positional data can be a part of Enemy and not part of the type unions
 typedef struct {
+    bool is_alive;
     bool has_fired_this_tick;
     EnemyType type;
     EnemyUnion data;

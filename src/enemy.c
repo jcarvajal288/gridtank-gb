@@ -6,6 +6,7 @@
 #include "bullet.h"
 #include "level.h"
 #include "tank.h"
+#include "tank_shell.h"
 
 #define MAX_ENEMIES 3
 
@@ -32,6 +33,7 @@ void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern, uint8_t patter
     }
 
     uint8_t i = num_enemies++;
+    enemies[i].is_alive = true;
     enemies[i].has_fired_this_tick = false;
     enemies[i].type = TURRET;
     enemies[i].data.enemy_turret = turret;
@@ -59,18 +61,36 @@ void add_tank(uint8_t x, uint8_t y, TankDirection* pattern, uint8_t pattern_size
     }
 
     uint8_t i = num_enemies++;
+    enemies[i].is_alive = true;
     enemies[i].has_fired_this_tick = false;
     enemies[i].type = TANK;
     enemies[i].data.enemy_tank = tank;
 }
 
 
+void destroy_enemy(Enemy* enemy) {
+    enemy->is_alive = false;
+    // TODO: move position
+}
+
+
 void update_enemies(uint8_t current_tick, uint8_t frame_counter) {
+    Point8* tank_shell_position = get_tank_shell_position();
     for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) { 
+        if (!enemy->is_alive) continue;
+
         if (enemy->type == TURRET) {
-            update_turret(&enemy->data.enemy_turret, current_tick);
+            if (in_same_tile(tank_shell_position, &enemy->data.enemy_turret.position)) {
+                destroy_enemy(enemy);
+            } else {
+                update_turret(&enemy->data.enemy_turret, current_tick);
+            }
         } else if (enemy->type == TANK) {
-            update_enemy_tank(&enemy->data.enemy_tank, current_tick, frame_counter);
+            if (in_same_tile(tank_shell_position, &enemy->data.enemy_turret.position)) {
+                destroy_enemy(enemy);
+            } else {
+                update_enemy_tank(&enemy->data.enemy_tank, current_tick, frame_counter);
+            }
         }
     }
 }
