@@ -4,6 +4,7 @@
 #include <stdbool.h>
 
 #include "constants.h"
+#include "level.h"
 #include "point.h"
 
 #define TANK_SHELL_MOVEMENT_SPEED 3
@@ -63,10 +64,9 @@ void update_tank_shell(void) {
             break;
     }
     if (position.x > 160 || position.y > 144) {
-        active = false;
-        position.x = 0;
-        position.y = 0;
-        return;
+        destroy_tank_shell();
+    } else if (!is_tile_clear(position)) {
+        destroy_tank_shell();
     }
 }
 
