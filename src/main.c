@@ -4,6 +4,7 @@
 
 #include "bullet.h"
 #include "enemy.h"
+#include "explosion_effect.h"
 #include "level.h"
 #include "input.h"
 #include "tank.h"
@@ -26,6 +27,7 @@ void init_gfx(void) {
     tile_index += init_enemy_tank(tile_index);
     tile_index += init_bullet(tile_index);
     tile_index += init_tank_shell(tile_index);
+    tile_index += init_explosion_effect(tile_index);
 }
 
 void create_enemies(void) {
@@ -74,6 +76,7 @@ void draw(void) {
     sprite_index = draw_enemies(sprite_index);
     sprite_index = draw_bullets(sprite_index);
     sprite_index = draw_tank_shell(sprite_index);
+    sprite_index = draw_explosion_effects(sprite_index);
     hide_sprites_range(sprite_index, MAX_HARDWARE_SPRITES);
 }
 
@@ -97,6 +100,7 @@ void main(void) {
         update_enemies(current_tick, frame_counter);
         update_bullets();
         update_tank_shell();
+        update_explosion_effects();
 
         check_for_shot_at_tank();
 

@@ -34,7 +34,7 @@ uint8_t draw_bullet(Bullet* bullet, uint8_t sprite_index) {
     uint8_t x = bullet->position.x;
     uint8_t y = bullet->position.y + 8;
     sprite_index += move_metasprite_ex(bullet_sprite_metasprites[0], bullet_tile_index, 0, sprite_index, x, y);
-    return sprite_index + 1;
+    return sprite_index;
 }
 
 

@@ -1,1 +1,2 @@
 _ enemy tank drifts off course after a long time
+    - overflow issue with frame counter?  When the overflow occurs it might loop back to index 0 early

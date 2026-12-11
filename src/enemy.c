@@ -4,6 +4,7 @@
 #include <stdbool.h>
 
 #include "bullet.h"
+#include "explosion_effect.h"
 #include "level.h"
 #include "tank.h"
 #include "tank_shell.h"
@@ -71,9 +72,11 @@ void add_tank(uint8_t x, uint8_t y, TankDirection* pattern, uint8_t pattern_size
 void destroy_enemy(Enemy* enemy) {
     enemy->is_alive = false;
     if (enemy->type == TURRET) {
+        add_explosion_effect(enemy->data.turret.position.x, enemy->data.turret.position.y);
         enemy->data.turret.position.x = 0;
         enemy->data.turret.position.y = 0;
     } else if (enemy->type == TANK) {
+        add_explosion_effect(enemy->data.tank.position.x, enemy->data.tank.position.y);
         enemy->data.tank.position.x = 0;
         enemy->data.tank.position.y = 0;
     }
