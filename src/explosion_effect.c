@@ -39,14 +39,15 @@ uint8_t draw_explosion_effects(uint8_t sprite_index) {
 void update_explosion_effects(void) {
     for (ExplosionEffect *explosion = explosions, *end = explosions + MAX_EXPLOSIONS; explosion < end; explosion++) {
         if (!explosion->active) continue;
-        if (explosion->animation_frame_counter > EXPLOSION_ANIMATION_FRAME_COUNT) {
-            explosion->active = false;
-            explosion->position.x = 0;
-            explosion->position.y = 0;
-            explosion->animation_frame_counter = 0;
-        }
+        // if (explosion->animation_frame_counter > EXPLOSION_ANIMATION_FRAME_COUNT) {
+        //     explosion->active = false;
+        //     explosion->position.x = 0;
+        //     explosion->position.y = 0;
+        //     explosion->animation_frame_counter = 0;
+        // }
 
         explosion->animation_frame_counter++;
+        explosion->animation_frame_counter %= EXPLOSION_ANIMATION_FRAME_COUNT;
     }
 }
 
@@ -54,8 +55,8 @@ void add_explosion_effect(uint8_t x, uint8_t y) {
     for (ExplosionEffect *explosion = explosions, *end = explosions + MAX_EXPLOSIONS; explosion < end; explosion++) {
         if (!explosion->active) {
             explosion->active = true;
-            explosion->position.x = x << HARDWARE_TILE_SIZE_EXP;
-            explosion->position.y = y << HARDWARE_TILE_SIZE_EXP;
+            explosion->position.x = x;
+            explosion->position.y = y;
             explosion->animation_frame_counter = 0;
             break;
         }
