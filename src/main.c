@@ -100,7 +100,7 @@ void main(void) {
         update_enemies(current_tick, frame_counter);
         update_bullets();
         update_tank_shell();
-        update_explosion_effects();
+        update_explosion_effects(frame_counter);
 
         check_for_shot_at_tank();
 

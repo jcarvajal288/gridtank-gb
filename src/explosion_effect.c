@@ -4,6 +4,7 @@
 
 #define MAX_EXPLOSIONS 2
 #define EXPLOSION_ANIMATION_FRAME_COUNT 3
+#define EXPLOSION_ANIMATION_SPEED 3
 
 static uint8_t explosion_tile_index = 0;
 static ExplosionEffect explosions[MAX_EXPLOSIONS];
@@ -36,18 +37,19 @@ uint8_t draw_explosion_effects(uint8_t sprite_index) {
     return sprite_index;
 }
 
-void update_explosion_effects(void) {
+void update_explosion_effects(uint8_t frame_counter) {
     for (ExplosionEffect *explosion = explosions, *end = explosions + MAX_EXPLOSIONS; explosion < end; explosion++) {
         if (!explosion->active) continue;
-        // if (explosion->animation_frame_counter > EXPLOSION_ANIMATION_FRAME_COUNT) {
-        //     explosion->active = false;
-        //     explosion->position.x = 0;
-        //     explosion->position.y = 0;
-        //     explosion->animation_frame_counter = 0;
-        // }
+        if (explosion->animation_frame_counter > EXPLOSION_ANIMATION_FRAME_COUNT) {
+            explosion->active = false;
+            explosion->position.x = 0;
+            explosion->position.y = 0;
+            explosion->animation_frame_counter = 0;
+        }
 
-        explosion->animation_frame_counter++;
-        explosion->animation_frame_counter %= EXPLOSION_ANIMATION_FRAME_COUNT;
+        if (frame_counter % EXPLOSION_ANIMATION_SPEED == 0) {
+            explosion->animation_frame_counter++;
+        }
     }
 }
 

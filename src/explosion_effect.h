@@ -13,7 +13,7 @@ typedef struct {
 
 uint8_t init_explosion_effect(uint8_t);
 uint8_t draw_explosion_effects(uint8_t);
-void update_explosion_effects(void);
+void update_explosion_effects(uint8_t);
 void add_explosion_effect(uint8_t, uint8_t);
 
 #endif
