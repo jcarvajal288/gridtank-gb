@@ -7,6 +7,7 @@
 #include "../res/tank_turret.h"
 
 #include "constants.h"
+#include "explosion_effect.h"
 #include "input.h"
 #include "level.h"
 #include "point.h"
@@ -298,6 +299,7 @@ Point8* get_tank_position(void) {
 }
 
 void destroy_tank(void) {
+    add_explosion_effect(global_position.x, global_position.y);
     global_position.x = 0;
     global_position.y = 0;
 }
