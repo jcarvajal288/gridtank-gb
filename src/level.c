@@ -10,11 +10,6 @@
 #define SCREEN_TILE_WIDTH 20
 #define CLEAR_TILESET_TILE 0x02
 
-void draw_level(void) {
-    set_bkg_data(0, tileset_TILE_COUNT, tileset_tiles);
-    set_bkg_tiles(0, 0, 20, 18, testlevel_map);
-}
-
 unsigned char get_tile_index(uint8_t x, uint8_t y) {
     return testlevel_map[x + (y * SCREEN_TILE_WIDTH)];
 }
@@ -38,6 +33,9 @@ bool is_tile_clear(Point8 tile) {
 
 
 void init_test_level(void) {
+    set_bkg_data(0, tileset_TILE_COUNT, tileset_tiles);
+    set_bkg_tiles(0, 0, 20, 18, testlevel_map);
+
     CardinalDirection pattern1[8] = {
         NORTH,
         NORTH,
