@@ -5,6 +5,7 @@
 #include <gbdk/emu_debug.h>
 
 #include "constants.h"
+#include "enemy.h"
 
 #define SCREEN_TILE_WIDTH 20
 #define CLEAR_TILESET_TILE 0x02
@@ -33,4 +34,45 @@ bool is_tile_clear(Point8 tile) {
     uint8_t grid_y = (tile.y >> HARDWARE_TILE_SIZE_EXP) - 1;
     unsigned char tile_index = get_tile_index(grid_x, grid_y);
     return tile_index == CLEAR_TILESET_TILE;
+}
+
+
+void init_test_level(void) {
+    CardinalDirection pattern1[8] = {
+        NORTH,
+        NORTH,
+        EAST,
+        EAST,
+        SOUTH,
+        SOUTH,
+        WEST,
+        WEST
+    };
+    add_turret(5, 5, pattern1, 8);
+
+    CardinalDirection pattern2[4] = {
+        EAST,
+        EAST,
+        SOUTH,
+        SOUTH,
+    };
+    add_turret(4, 1, pattern2, 4);
+
+    TankDirection pattern3[14] = {
+        ROTATE_RIGHT,
+        MOVE_FORWARD,
+        MOVE_FORWARD,
+        MOVE_FORWARD,
+        ROTATE_RIGHT,
+        MOVE_FORWARD,
+        MOVE_FORWARD,
+        ROTATE_RIGHT,
+        MOVE_FORWARD,
+        MOVE_FORWARD,
+        MOVE_FORWARD,
+        ROTATE_RIGHT,
+        MOVE_FORWARD,
+        MOVE_FORWARD,
+    };
+    add_tank(6, 3, pattern3, 14);
 }

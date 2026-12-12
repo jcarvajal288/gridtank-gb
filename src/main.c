@@ -30,46 +30,6 @@ void init_gfx(void) {
     tile_index += init_explosion_effect(tile_index);
 }
 
-void create_enemies(void) {
-    CardinalDirection pattern1[8] = {
-        NORTH,
-        NORTH,
-        EAST,
-        EAST,
-        SOUTH,
-        SOUTH,
-        WEST,
-        WEST
-    };
-    add_turret(5, 5, pattern1, 8);
-
-    CardinalDirection pattern2[4] = {
-        EAST,
-        EAST,
-        SOUTH,
-        SOUTH,
-    };
-    add_turret(4, 1, pattern2, 4);
-
-    TankDirection pattern3[14] = {
-        ROTATE_RIGHT,
-        MOVE_FORWARD,
-        MOVE_FORWARD,
-        MOVE_FORWARD,
-        ROTATE_RIGHT,
-        MOVE_FORWARD,
-        MOVE_FORWARD,
-        ROTATE_RIGHT,
-        MOVE_FORWARD,
-        MOVE_FORWARD,
-        MOVE_FORWARD,
-        ROTATE_RIGHT,
-        MOVE_FORWARD,
-        MOVE_FORWARD,
-    };
-    add_tank(6, 3, pattern3, 14);
-}
-
 void draw(void) {
     uint8_t sprite_index = 0;
     sprite_index = draw_tank(sprite_index);
@@ -83,7 +43,7 @@ void draw(void) {
 void main(void) {
     init_gfx();
     draw_level();
-    create_enemies();
+    init_test_level();
 
     uint8_t frame_counter = 0;
     uint8_t current_tick = 0;
