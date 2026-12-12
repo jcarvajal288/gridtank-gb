@@ -91,7 +91,6 @@ void main(void) {
         update_input();
         update_tank(frame_counter);
 
-        frame_counter++;
         if (frame_counter >= GAME_TICK_FRAME_LENGTH) {
             current_tick++;
             frame_counter = 0;
@@ -106,5 +105,6 @@ void main(void) {
 
         draw();
         vsync();
+        frame_counter++;
     }
 }
