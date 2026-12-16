@@ -1,5 +1,6 @@
 #include "enemy_turret.h"
 
+#include <gbdk/emu_debug.h>
 #include <gb/gb.h>
 
 #include "../res/enemy_turret_sprite.h"
@@ -19,6 +20,7 @@ uint8_t init_turret(uint8_t tile_index) {
 uint8_t draw_turret(EnemyTurret* turret, uint8_t sprite_index) {
     uint8_t x = turret->position.x;
     uint8_t y = turret->position.y + 8;
+    // EMU_printf("%d, %d\n", x, y);
     switch(turret->orientation) {
         case NORTH:
             sprite_index += move_metasprite_ex(enemy_turret_metasprites[0], turret_tile_index, 0, sprite_index, x, y);

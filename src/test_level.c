@@ -24,8 +24,8 @@ static const CardinalDirection turret1_pattern[TURRET1_PATTERN_SIZE] = {
 
 static EnemyTurret turret1 = {
     .position = { 
-        TURRET1_STARTING_X, 
-        TURRET1_STARTING_Y
+        TURRET1_STARTING_X * TILE_SIZE, 
+        TURRET1_STARTING_Y * TILE_SIZE 
     },
     .orientation = NORTH,
     .pattern = turret1_pattern,
@@ -51,8 +51,8 @@ static const CardinalDirection turret2_pattern[TURRET2_PATTERN_SIZE] = {
 
 static EnemyTurret turret2 = {
     .position = { 
-        TURRET2_STARTING_X, 
-        TURRET2_STARTING_Y
+        TURRET2_STARTING_X * TILE_SIZE, 
+        TURRET2_STARTING_Y * TILE_SIZE
     },
     .orientation = NORTH,
     .pattern = turret2_pattern,
@@ -89,8 +89,8 @@ static const TankDirection tank1_pattern[TANK1_PATTERN_SIZE] = {
 
 static EnemyTank tank1 = {
     .position = { 
-        TANK1_STARTING_X,
-        TANK1_STARTING_Y
+        TANK1_STARTING_X * TILE_SIZE,
+        TANK1_STARTING_Y * TILE_SIZE
     },
     .body_orientation = NORTH,
     .turret_orientation = NORTH,

@@ -10,6 +10,7 @@ ifndef GBDK_HOME
 endif
 
 LCC = $(GBDK_HOME)/bin/lcc 
+LCCFLAGS += -Wall
 
 # GBDK_DEBUG = ON
 ifdef GBDK_DEBUG
