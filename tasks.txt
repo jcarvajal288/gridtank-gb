@@ -1,5 +1,8 @@
-_ fire bullet from tank
-_ fire bullet from turret
-_ work out 8-segment timer
+x fire bullet from tank
+x fire bullet from turret
+x work out 8-segment timer (changed to arbitrary number of segments)
+
+_ add GameState state machine object to manage game phase transitions
+
 _ add pits
 _ open pits through timer

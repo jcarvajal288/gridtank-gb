@@ -9,63 +9,13 @@
 #include "tank.h"
 #include "tank_shell.h"
 
-#define MAX_ENEMIES 3
-
-static Enemy enemies[MAX_ENEMIES];
+static Enemy* enemies;
 static uint8_t num_enemies = 0;
 
 
-void add_turret(uint8_t x, uint8_t y, CardinalDirection* pattern, uint8_t pattern_size) {
-    if (num_enemies >= MAX_ENEMIES) {
-        return;
-    }
-
-    EnemyTurret turret = {
-        .position = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
-        .orientation = NORTH,
-        .pattern_size = pattern_size,
-        .old_tick = 0xFF
-    };
-
-    if (pattern) {
-        for (uint8_t i = 0; i < pattern_size; i++) {
-            turret.pattern[i] = pattern[i];
-        }
-    }
-
-    uint8_t i = num_enemies++;
-    enemies[i].is_alive = true;
-    enemies[i].has_fired_this_tick = false;
-    enemies[i].type = TURRET;
-    enemies[i].data.turret = turret;
-}
-
-void add_tank(uint8_t x, uint8_t y, TankDirection* pattern, uint8_t pattern_size) {
-    if (num_enemies >= MAX_ENEMIES) {
-        return;
-    }
-
-    EnemyTank tank = {
-        .position = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
-        .body_orientation = NORTH,
-        .turret_orientation = NORTH,
-        .pattern_size = pattern_size,
-        .movement_destination = { .x = x * TILE_SIZE, .y = y * TILE_SIZE},
-        .animation_frame_counter = 0,
-        .old_tick = 0xFF
-    };
-
-    if (pattern) {
-        for (uint8_t i = 0; i < pattern_size; i++) {
-            tank.pattern[i] = pattern[i];
-        }
-    }
-
-    uint8_t i = num_enemies++;
-    enemies[i].is_alive = true;
-    enemies[i].has_fired_this_tick = false;
-    enemies[i].type = TANK;
-    enemies[i].data.tank = tank;
+void set_enemies(Enemy* enemy_list, uint8_t enemy_list_size) {
+    enemies = enemy_list;
+    num_enemies = enemy_list_size;
 }
 
 
@@ -187,8 +137,24 @@ void check_for_shot_at_tank(void) {
     }
 }
 
+
 void clear_enemy_shots(void) {
     for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
         enemy->has_fired_this_tick = false;
+    }
+}
+
+
+void reset_enemies(void) {
+    for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
+        enemy->is_alive = true;
+        enemy->has_fired_this_tick = false;
+        if (enemy->type == TURRET) {
+            enemy->data.turret.position.x = enemy->starting_position.x;
+            enemy->data.turret.position.y = enemy->starting_position.y;
+        } else if (enemy->type == TANK) {
+            enemy->data.tank.position.x = enemy->starting_position.x;
+            enemy->data.tank.position.y = enemy->starting_position.y;
+        }
     }
 }

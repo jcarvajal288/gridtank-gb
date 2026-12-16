@@ -10,7 +10,7 @@
 typedef struct {
     Point8 position;
     CardinalDirection orientation;
-    CardinalDirection pattern[NUM_TURRET_TICKS];
+    CardinalDirection* pattern;
     uint8_t pattern_size;
     uint8_t old_tick;
 } EnemyTurret;

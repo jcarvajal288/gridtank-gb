@@ -2,12 +2,24 @@
 #define GT_LEVEL_H
 
 #include <stdbool.h>
+#include <stdint.h>
 
+#include "enemy.h"
 #include "point.h"
+
+typedef struct {
+    Enemy* enemies;
+    uint8_t enemy_count;
+    uint8_t* tiles;
+    uint8_t tile_count;
+    uint8_t* map;
+} Level;
+
+extern const Level test_level;
 
 bool is_tile_clear_xy(uint8_t, uint8_t);
 bool is_tile_clear(Point8);
 
-void init_test_level(void);
+void init_test_level(Level*);
 
 #endif

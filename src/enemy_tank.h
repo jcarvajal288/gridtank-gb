@@ -21,7 +21,7 @@ typedef struct {
     CardinalDirection body_orientation;
     CardinalDirection turret_orientation;
     CardinalDirection movement_direction;
-    TankDirection pattern[NUM_TANK_TICKS];
+    TankDirection* pattern;
     uint8_t pattern_size;
     Point8 movement_destination;
     uint8_t animation_frame_counter;

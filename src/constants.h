@@ -1,6 +1,8 @@
 #ifndef GT_CONSTANTS_H
 #define GT_CONSTANTS_H
 
+#define END 0xFF
+
 #define TILE_SIZE 16
 #define NUM_TURRET_TICKS 8
 #define NUM_TANK_TICKS 16

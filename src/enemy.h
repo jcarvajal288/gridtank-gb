@@ -23,12 +23,13 @@ typedef struct {
     EnemyUnion data;
 } Enemy;
 
-void add_turret(uint8_t, uint8_t, CardinalDirection*, uint8_t);
-void add_tank(uint8_t, uint8_t, TankDirection*, uint8_t);
+void set_enemies(Enemy*, uint8_t);
 void update_enemies(uint8_t, uint8_t);
 uint8_t draw_enemies(uint8_t);
 
 void check_for_shot_at_tank(void);
 void clear_enemy_shots(void);
+
+void reset_enemies(void);
 
 #endif

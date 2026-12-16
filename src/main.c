@@ -42,7 +42,7 @@ void draw(void) {
 
 void main(void) {
     init_gfx();
-    init_test_level();
+    init_test_level(&test_level);
 
     uint8_t frame_counter = 0;
     uint8_t current_tick = 0;
