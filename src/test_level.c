@@ -22,6 +22,17 @@ static const CardinalDirection turret1_pattern[TURRET1_PATTERN_SIZE] = {
     WEST
 };
 
+static EnemyTurret turret1 = {
+    .position = { 
+        TURRET1_STARTING_X, 
+        TURRET1_STARTING_Y
+    },
+    .orientation = NORTH,
+    .pattern = turret1_pattern,
+    .pattern_size = TURRET1_PATTERN_SIZE,
+    .old_tick = 0xFF
+};
+
 
 /** 
  * Turret 2 
@@ -37,6 +48,18 @@ static const CardinalDirection turret2_pattern[TURRET2_PATTERN_SIZE] = {
     SOUTH,
     SOUTH,
 };
+
+static EnemyTurret turret2 = {
+    .position = { 
+        TURRET2_STARTING_X, 
+        TURRET2_STARTING_Y
+    },
+    .orientation = NORTH,
+    .pattern = turret2_pattern,
+    .pattern_size = TURRET2_PATTERN_SIZE,
+    .old_tick = 0xFF
+};
+
 
 /** 
  * Tank 1
@@ -64,6 +87,20 @@ static const TankDirection tank1_pattern[TANK1_PATTERN_SIZE] = {
 };
 
 
+static EnemyTank tank1 = {
+    .position = { 
+        TANK1_STARTING_X,
+        TANK1_STARTING_Y
+    },
+    .body_orientation = NORTH,
+    .turret_orientation = NORTH,
+    .pattern = tank1_pattern,
+    .pattern_size = TANK1_PATTERN_SIZE,
+    .animation_frame_counter = 0,
+    .old_tick = 0xFF,
+};
+
+
 /**
  * Enemy List
  */
@@ -75,48 +112,19 @@ static Enemy enemy_list[NUM_ENEMIES] = {
         .is_alive = true,
         .has_fired_this_tick = false,
         .type = TURRET,
-        .data.turret = {
-            .position = { 
-                .x = TURRET1_STARTING_X, 
-                .y = TURRET1_STARTING_Y
-            },
-            .orientation = NORTH,
-            .pattern = turret1_pattern,
-            .pattern_size = TURRET1_PATTERN_SIZE,
-            .old_tick = 0xFF
-        },
+        .data.turret = &turret1,
     },
     { // Turret 2
         .is_alive = true,
         .has_fired_this_tick = false,
         .type = TURRET,
-        .data.turret = {
-            .position = { 
-                .x = TURRET2_STARTING_X, 
-                .y = TURRET2_STARTING_Y
-            },
-            .orientation = NORTH,
-            .pattern = turret2_pattern,
-            .pattern_size = TURRET2_PATTERN_SIZE,
-            .old_tick = 0xFF
-        },
+        .data.turret = &turret2,
     },
     { // Tank 1
         .is_alive = true,
         .has_fired_this_tick = false,
         .type = TANK,
-        .data.tank = {
-            .position = { 
-                .x = TANK1_STARTING_X,
-                .y = TANK1_STARTING_Y
-            },
-            .body_orientation = NORTH,
-            .turret_orientation = NORTH,
-            .pattern = tank1_pattern,
-            .pattern_size = TANK1_PATTERN_SIZE,
-            .animation_frame_counter = 0,
-            .old_tick = 0xFF,
-        },
+        .data.tank = &tank1,
     }
 };
 

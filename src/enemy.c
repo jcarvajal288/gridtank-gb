@@ -22,13 +22,13 @@ void set_enemies(Enemy* enemy_list, uint8_t enemy_list_size) {
 void destroy_enemy(Enemy* enemy) {
     enemy->is_alive = false;
     if (enemy->type == TURRET) {
-        add_explosion_effect(enemy->data.turret.position.x, enemy->data.turret.position.y);
-        enemy->data.turret.position.x = 0;
-        enemy->data.turret.position.y = 0;
+        add_explosion_effect(enemy->data.turret->position.x, enemy->data.turret->position.y);
+        enemy->data.turret->position.x = 0;
+        enemy->data.turret->position.y = 0;
     } else if (enemy->type == TANK) {
-        add_explosion_effect(enemy->data.tank.position.x, enemy->data.tank.position.y);
-        enemy->data.tank.position.x = 0;
-        enemy->data.tank.position.y = 0;
+        add_explosion_effect(enemy->data.tank->position.x, enemy->data.tank->position.y);
+        enemy->data.tank->position.x = 0;
+        enemy->data.tank->position.y = 0;
     }
 }
 
@@ -39,14 +39,14 @@ void update_enemies(uint8_t current_tick, uint8_t frame_counter) {
         if (!enemy->is_alive) continue;
 
         if (enemy->type == TURRET) {
-            if (in_same_tile(tank_shell_position, &enemy->data.turret.position)) {
+            if (in_same_tile(tank_shell_position, &enemy->data.turret->position)) {
                 destroy_enemy(enemy);
                 destroy_tank_shell();
             } else {
                 update_turret(&enemy->data.turret, current_tick);
             }
         } else if (enemy->type == TANK) {
-            if (in_same_tile(tank_shell_position, &enemy->data.turret.position)) {
+            if (in_same_tile(tank_shell_position, &enemy->data.turret->position)) {
                 destroy_enemy(enemy);
                 destroy_tank_shell();
             } else {
@@ -107,13 +107,13 @@ void check_for_shot_at_tank(void) {
         uint8_t enemy_tile_y = 0;
         uint8_t enemy_orientation = NORTH;
         if (enemy->type == TURRET) {
-            enemy_tile_x = enemy->data.turret.position.x >> HARDWARE_TILE_SIZE_EXP;
-            enemy_tile_y = enemy->data.turret.position.y >> HARDWARE_TILE_SIZE_EXP;
-            enemy_orientation = enemy->data.turret.orientation;
+            enemy_tile_x = enemy->data.turret->position.x >> HARDWARE_TILE_SIZE_EXP;
+            enemy_tile_y = enemy->data.turret->position.y >> HARDWARE_TILE_SIZE_EXP;
+            enemy_orientation = enemy->data.turret->orientation;
         } else if (enemy->type == TANK) {
-            enemy_tile_x = enemy->data.tank.position.x >> HARDWARE_TILE_SIZE_EXP;
-            enemy_tile_y = enemy->data.tank.position.y >> HARDWARE_TILE_SIZE_EXP;
-            enemy_orientation = enemy->data.tank.turret_orientation;
+            enemy_tile_x = enemy->data.tank->position.x >> HARDWARE_TILE_SIZE_EXP;
+            enemy_tile_y = enemy->data.tank->position.y >> HARDWARE_TILE_SIZE_EXP;
+            enemy_orientation = enemy->data.tank->turret_orientation;
         } else continue;
         
         bool tank_in_line_of_sight = false;
@@ -146,15 +146,16 @@ void clear_enemy_shots(void) {
 
 
 void reset_enemies(void) {
-    for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
-        enemy->is_alive = true;
-        enemy->has_fired_this_tick = false;
-        if (enemy->type == TURRET) {
-            enemy->data.turret.position.x = enemy->starting_position.x;
-            enemy->data.turret.position.y = enemy->starting_position.y;
-        } else if (enemy->type == TANK) {
-            enemy->data.tank.position.x = enemy->starting_position.x;
-            enemy->data.tank.position.y = enemy->starting_position.y;
-        }
-    }
+    // TODO: do this in levelN.c
+    // for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
+    //     enemy->is_alive = true;
+    //     enemy->has_fired_this_tick = false;
+    //     if (enemy->type == TURRET) {
+    //         enemy->data.turret->position.x = enemy->starting_position.x;
+    //         enemy->data.turret->position.y = enemy->starting_position.y;
+    //     } else if (enemy->type == TANK) {
+    //         enemy->data.tank->position.x = enemy->starting_position.x;
+    //         enemy->data.tank->position.y = enemy->starting_position.y;
+    //     }
+    // }
 }

@@ -12,8 +12,8 @@ typedef enum {
 } EnemyType;
 
 typedef union {
-    EnemyTank tank;
-    EnemyTurret turret;
+    EnemyTank* tank;
+    EnemyTurret* turret;
 } EnemyUnion;
 
 typedef struct {
