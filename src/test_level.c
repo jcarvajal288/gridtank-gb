@@ -96,6 +96,10 @@ static EnemyTank tank1 = {
     .turret_orientation = NORTH,
     .pattern = tank1_pattern,
     .pattern_size = TANK1_PATTERN_SIZE,
+    .movement_destination = {
+        TANK1_STARTING_X * TILE_SIZE,
+        TANK1_STARTING_Y * TILE_SIZE
+    },
     .animation_frame_counter = 0,
     .old_tick = 0xFF,
 };

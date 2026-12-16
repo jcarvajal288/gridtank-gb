@@ -16,11 +16,6 @@ static uint8_t num_enemies = 0;
 void set_enemies(Enemy* enemy_list, uint8_t enemy_list_size) {
     enemies = enemy_list;
     num_enemies = enemy_list_size;
-    for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) { 
-        if (enemy->type == TURRET) {
-            EMU_printf("#%d,%d#\n", enemy->data.turret->position.x, enemy->data.turret->position.y);
-        }
-    }
 }
 
 
@@ -44,7 +39,6 @@ void update_enemies(uint8_t current_tick, uint8_t frame_counter) {
         if (!enemy->is_alive) continue;
 
         if (enemy->type == TURRET) {
-            EMU_printf("[%d,%d]\n", enemy->data.turret->position.x, enemy->data.turret->position.y);
             if (in_same_tile(tank_shell_position, &enemy->data.turret->position)) {
                 destroy_enemy(enemy);
                 destroy_tank_shell();
@@ -52,7 +46,7 @@ void update_enemies(uint8_t current_tick, uint8_t frame_counter) {
                 update_turret(enemy->data.turret, current_tick);
             }
         } else if (enemy->type == TANK) {
-            if (in_same_tile(tank_shell_position, &enemy->data.turret->position)) {
+            if (in_same_tile(tank_shell_position, &enemy->data.tank->position)) {
                 destroy_enemy(enemy);
                 destroy_tank_shell();
             } else {
@@ -66,7 +60,6 @@ void update_enemies(uint8_t current_tick, uint8_t frame_counter) {
 uint8_t draw_enemies(uint8_t sprite_index) {
     for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) { 
         if (enemy->type == TURRET) {
-            EMU_printf("$%d,%d$\n", enemy->data.turret->position.x, enemy->data.turret->position.y);
             sprite_index = draw_turret(enemy->data.turret, sprite_index);
         } else if (enemy->type == TANK) {
             sprite_index = draw_enemy_tank(enemy->data.tank, sprite_index);

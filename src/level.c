@@ -37,10 +37,5 @@ void init_test_level(Level* level) {
     set_bkg_data(0, level->tile_count, level->tiles);
     set_bkg_tiles(0, 0, 20, 18, level->map);
     set_enemies(level->enemies, level->enemy_count);
-    for(Enemy *enemy = level->enemies, *end = level->enemies + level->enemy_count; enemy < end; enemy++) { 
-        if (enemy->type == TURRET) {
-            EMU_printf("(%d,%d)\n", enemy->data.turret->position.x, enemy->data.turret->position.y);
-        }
-    }
 }
 

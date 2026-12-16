@@ -1,5 +1,6 @@
 #include "enemy_tank.h"
 
+#include <gbdk/emu_debug.h>
 #include "../res/enemy_tank_body.h"
 #include "../res/enemy_tank_turret.h"
 
@@ -235,6 +236,7 @@ void update_enemy_tank(EnemyTank* tank, uint8_t current_tick, uint8_t frame_coun
         }
         tank->old_tick = current_tick;
     }
+
     if (tank->position.x != tank->movement_destination.x || tank->position.y != tank->movement_destination.y) {
         move_enemy_tank(tank, frame_counter);
     }
