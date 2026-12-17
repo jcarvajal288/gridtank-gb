@@ -15,6 +15,22 @@ bool no_direction_pressed(void) {
     return !(joypadCurrent & (J_UP | J_DOWN | J_LEFT | J_RIGHT));
 }
 
+bool start_pressed(void) {
+    return joypadCurrent & J_START;
+}
+
+bool start_just_pressed(void) {
+    return joypadCurrent & J_START && !(joypadPrevious & J_START);
+}
+
+bool select_pressed(void) {
+    return joypadCurrent & J_SELECT;
+}
+
+bool select_just_pressed(void) {
+    return joypadCurrent & J_SELECT && !(joypadPrevious & J_SELECT);
+}
+
 bool up_pressed(void) {
     return joypadCurrent & J_UP;
 }

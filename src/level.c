@@ -33,7 +33,7 @@ bool is_tile_clear(Point8 tile) {
 }
 
 
-void init_test_level(Level* level) {
+void init_level(Level* level) {
     set_bkg_data(0, level->tile_count, level->tiles);
     set_bkg_tiles(0, 0, 20, 18, level->map);
     set_enemies(level->enemies, level->enemy_count);

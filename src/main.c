@@ -42,8 +42,9 @@ void draw(void) {
 
 void main(void) {
     init_gfx();
-    init_test_level(&test_level);
+    init_level(&test_level);
 
+    // TODO: move these to static globals so we can refer to them in functions
     uint8_t frame_counter = 0;
     uint8_t current_tick = 0;
     while(1) {
@@ -61,6 +62,12 @@ void main(void) {
         update_explosion_effects(frame_counter);
 
         check_for_shot_at_tank();
+
+        if (start_just_pressed() && is_tank_dead()) {
+            current_tick = 0;
+            test_level.reset(test_level.enemies);
+            set_tank_position(&test_level.player_starting_position);
+        }
 
         draw();
         vsync();

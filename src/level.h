@@ -8,11 +8,13 @@
 #include "point.h"
 
 typedef struct {
+    Point8 player_starting_position;
     Enemy* enemies;
     uint8_t enemy_count;
     uint8_t* tiles;
     uint8_t tile_count;
     uint8_t* map;
+    void (*reset)(Enemy*);
 } Level;
 
 extern const Level test_level;
@@ -20,6 +22,6 @@ extern const Level test_level;
 bool is_tile_clear_xy(uint8_t, uint8_t);
 bool is_tile_clear(Point8);
 
-void init_test_level(Level*);
+void init_level(Level*);
 
 #endif

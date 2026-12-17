@@ -298,8 +298,17 @@ Point8* get_tank_position(void) {
     return &position;
 }
 
+void set_tank_position(Point8* pos) {
+    position.x = pos->x * TILE_SIZE;
+    position.y = pos->y * TILE_SIZE;
+}
+
 void destroy_tank(void) {
     add_explosion_effect(position.x, position.y);
     position.x = 0;
     position.y = 0;
+}
+
+bool is_tank_dead(void) {
+    return position.x == 0 && position.y == 0;
 }

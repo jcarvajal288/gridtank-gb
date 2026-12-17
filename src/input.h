@@ -7,6 +7,12 @@ void update_input(void);
 
 bool no_direction_pressed(void);
 
+bool start_pressed(void);
+bool start_just_pressed(void);
+
+bool select_pressed(void);
+bool select_just_pressed(void);
+
 bool up_pressed(void);
 bool up_just_pressed(void);
 

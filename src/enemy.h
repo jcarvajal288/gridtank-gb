@@ -30,6 +30,4 @@ uint8_t draw_enemies(uint8_t);
 void check_for_shot_at_tank(void);
 void clear_enemy_shots(void);
 
-void reset_enemies(void);
-
 #endif

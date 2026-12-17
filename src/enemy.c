@@ -143,19 +143,3 @@ void clear_enemy_shots(void) {
         enemy->has_fired_this_tick = false;
     }
 }
-
-
-void reset_enemies(void) {
-    // TODO: do this in levelN.c
-    // for(Enemy *enemy = enemies, *end = enemies + num_enemies; enemy < end; enemy++) {
-    //     enemy->is_alive = true;
-    //     enemy->has_fired_this_tick = false;
-    //     if (enemy->type == TURRET) {
-    //         enemy->data.turret->position.x = enemy->starting_position.x;
-    //         enemy->data.turret->position.y = enemy->starting_position.y;
-    //     } else if (enemy->type == TANK) {
-    //         enemy->data.tank->position.x = enemy->starting_position.x;
-    //         enemy->data.tank->position.y = enemy->starting_position.y;
-    //     }
-    // }
-}
