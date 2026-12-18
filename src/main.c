@@ -66,14 +66,13 @@ void main(void) {
         update_input();
         update_tank(frame_counter);
 
-        check_for_new_tick();
         update_enemies(current_tick, frame_counter);
         update_bullets();
         update_tank_shell();
         update_explosion_effects(frame_counter);
 
+        check_for_new_tick();
         check_for_shot_at_tank();
-
         check_for_game_over();
 
         draw();

@@ -1,2 +1,5 @@
 _ enemy tank drifts off course after a long time
     - overflow issue with frame counter?  When the overflow occurs it might loop back to index 0 early
+
+_ patterns of killed enemies don't reset when the level resets
+_ bullets don't render correctly in some shots; tank explodes out of no where
