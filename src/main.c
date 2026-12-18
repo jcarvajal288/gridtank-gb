@@ -50,6 +50,14 @@ void check_for_game_over(void) {
     }
 }
 
+void check_for_new_tick(void) {
+    if (frame_counter >= GAME_TICK_FRAME_LENGTH) {
+        current_tick++;
+        frame_counter = 0;
+        clear_enemy_shots();
+    }
+}
+
 void main(void) {
     init_gfx();
     init_level(&test_level);
@@ -58,11 +66,7 @@ void main(void) {
         update_input();
         update_tank(frame_counter);
 
-        if (frame_counter >= GAME_TICK_FRAME_LENGTH) {
-            current_tick++;
-            frame_counter = 0;
-            clear_enemy_shots();
-        }
+        check_for_new_tick();
         update_enemies(current_tick, frame_counter);
         update_bullets();
         update_tank_shell();
