@@ -10,6 +10,8 @@
 #include "tank.h"
 #include "tank_shell.h"
 
+static uint8_t frame_counter = 0;
+static uint8_t current_tick = 0;
 
 void init_gfx(void) {
     BGP_REG = 0xE4;
@@ -40,13 +42,18 @@ void draw(void) {
     hide_sprites_range(sprite_index, MAX_HARDWARE_SPRITES);
 }
 
+void check_for_game_over(void) {
+    if (start_just_pressed() && is_tank_dead()) {
+        current_tick = 0;
+        test_level.reset(test_level.enemies);
+        set_tank_position(&test_level.player_starting_position);
+    }
+}
+
 void main(void) {
     init_gfx();
     init_level(&test_level);
 
-    // TODO: move these to static globals so we can refer to them in functions
-    uint8_t frame_counter = 0;
-    uint8_t current_tick = 0;
     while(1) {
         update_input();
         update_tank(frame_counter);
@@ -63,11 +70,7 @@ void main(void) {
 
         check_for_shot_at_tank();
 
-        if (start_just_pressed() && is_tank_dead()) {
-            current_tick = 0;
-            test_level.reset(test_level.enemies);
-            set_tank_position(&test_level.player_starting_position);
-        }
+        check_for_game_over();
 
         draw();
         vsync();
