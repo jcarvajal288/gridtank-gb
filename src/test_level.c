@@ -153,6 +153,8 @@ void reset_enemies(Enemy* enemies) {
     tank1.data.tank->position.y = TANK1_STARTING_Y * TILE_SIZE;
     tank1.data.tank->body_orientation = NORTH;
     tank1.data.tank->turret_orientation = NORTH;
+    tank1.data.tank->movement_destination.x = TANK1_STARTING_X * TILE_SIZE;
+    tank1.data.tank->movement_destination.y = TANK1_STARTING_Y * TILE_SIZE;
 }
 
 
