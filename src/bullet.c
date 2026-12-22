@@ -3,6 +3,7 @@
 #include "../res/bullet_sprite.h"
 
 #include "constants.h"
+#include "level.h"
 #include "tank.h"
 #include <gbdk/emu_debug.h>
 
@@ -53,7 +54,7 @@ void update_bullet(Bullet* bullet) {
             bullet->position.x -= BULLET_MOVEMENT_SPEED;
             break;
     }
-    if (bullet->position.x > 160 || bullet->position.y > 144) {
+    if (bullet->position.x > 160 || bullet->position.y > 144 || !is_tile_clear(bullet->position)) {
         bullet->active = false;
         bullet->position.x = 0;
         bullet->position.y = 0;
