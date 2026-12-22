@@ -23,6 +23,8 @@ typedef struct {
     EnemyUnion data;
 } Enemy;
 
+Point8* get_enemy_position(Enemy*);
+
 void set_enemies(Enemy*, uint8_t);
 void update_enemies(uint8_t, uint8_t);
 uint8_t draw_enemies(uint8_t);

@@ -21,6 +21,7 @@ extern const Level test_level;
 
 bool is_tile_clear_xy(uint8_t, uint8_t);
 bool is_tile_clear(Point8);
+bool no_enemy_present(Level*, Point8);
 
 void init_level(Level*);
 

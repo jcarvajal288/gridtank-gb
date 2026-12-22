@@ -1,6 +1,8 @@
 _ enemy tank drifts off course after a long time
     - overflow issue with frame counter?  When the overflow occurs it might loop back to index 0 early
 
-_ patterns of killed enemies don't reset when the level resets
+x patterns of killed enemies don't reset when the level resets
+    - they also aren't affected by bullets
 x bullets don't render correctly in some shots; tank explodes out of no where
     - this is happening due to scanline 10 sprite limit. tanks use up 4 sprites
+x enemies don't block player movement

@@ -33,6 +33,19 @@ bool is_tile_clear(Point8 tile) {
 }
 
 
+bool no_enemy_present(Level* level, Point8 tile) {
+    uint8_t tile_x = tile.x;
+    uint8_t tile_y = tile.y;
+    for(Enemy *enemy = level->enemies, *end = level->enemies + level->enemy_count; enemy < end; enemy++) { 
+        Point8* enemy_position = get_enemy_position(enemy);
+        if (tile_x == enemy_position->x && tile_y == enemy_position->y) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
 void init_level(Level* level) {
     set_bkg_data(0, level->tile_count, level->tiles);
     set_bkg_tiles(0, 0, 20, 18, level->map);

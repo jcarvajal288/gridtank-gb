@@ -18,6 +18,14 @@ void set_enemies(Enemy* enemy_list, uint8_t enemy_list_size) {
     num_enemies = enemy_list_size;
 }
 
+Point8* get_enemy_position(Enemy* enemy) {
+    if (enemy->type == TURRET) {
+        return &enemy->data.turret->position;
+    } else {
+        return &enemy->data.tank->position;
+    }
+}
+
 
 void destroy_enemy(Enemy* enemy) {
     enemy->is_alive = false;

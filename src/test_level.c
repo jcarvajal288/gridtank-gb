@@ -137,24 +137,24 @@ static Enemy enemy_list[NUM_ENEMIES] = {
 
 
 void reset_enemies(Enemy* enemies) {
-    Enemy turret1 = enemies[0];
-    turret1.is_alive = true;
-    turret1.data.turret->position.x = TURRET1_STARTING_X * TILE_SIZE;
-    turret1.data.turret->position.y = TURRET1_STARTING_Y * TILE_SIZE;
+    Enemy* turret1 = &enemies[0];
+    turret1->is_alive = true;
+    turret1->data.turret->position.x = TURRET1_STARTING_X * TILE_SIZE;
+    turret1->data.turret->position.y = TURRET1_STARTING_Y * TILE_SIZE;
 
-    Enemy turret2 = enemies[1];
-    turret2.is_alive = true;
-    turret2.data.turret->position.x = TURRET2_STARTING_X * TILE_SIZE;
-    turret2.data.turret->position.y = TURRET2_STARTING_Y * TILE_SIZE;
+    Enemy* turret2 = &enemies[1];
+    turret2->is_alive = true;
+    turret2->data.turret->position.x = TURRET2_STARTING_X * TILE_SIZE;
+    turret2->data.turret->position.y = TURRET2_STARTING_Y * TILE_SIZE;
 
-    Enemy tank1 = enemies[2];
-    tank1.is_alive = true;
-    tank1.data.tank->position.x = TANK1_STARTING_X * TILE_SIZE;
-    tank1.data.tank->position.y = TANK1_STARTING_Y * TILE_SIZE;
-    tank1.data.tank->body_orientation = NORTH;
-    tank1.data.tank->turret_orientation = NORTH;
-    tank1.data.tank->movement_destination.x = TANK1_STARTING_X * TILE_SIZE;
-    tank1.data.tank->movement_destination.y = TANK1_STARTING_Y * TILE_SIZE;
+    Enemy* tank1 = &enemies[2];
+    tank1->is_alive = true;
+    tank1->data.tank->position.x = TANK1_STARTING_X * TILE_SIZE;
+    tank1->data.tank->position.y = TANK1_STARTING_Y * TILE_SIZE;
+    tank1->data.tank->body_orientation = NORTH;
+    tank1->data.tank->turret_orientation = NORTH;
+    tank1->data.tank->movement_destination.x = TANK1_STARTING_X * TILE_SIZE;
+    tank1->data.tank->movement_destination.y = TANK1_STARTING_Y * TILE_SIZE;
 }
 
 
