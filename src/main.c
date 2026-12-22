@@ -45,8 +45,8 @@ void draw(void) {
 void check_for_game_over(void) {
     if (start_just_pressed() && is_tank_dead()) {
         current_tick = 0;
-        test_level.reset(test_level.enemies);
-        set_tank_position(&test_level.player_starting_position);
+        current_level->reset(current_level->enemies);
+        set_tank_position(&current_level->player_starting_position);
     }
 }
 
@@ -60,7 +60,9 @@ void check_for_new_tick(void) {
 
 void main(void) {
     init_gfx();
-    init_level(&test_level);
+    current_level = &city_blocks_level;
+    init_level(current_level);
+    set_tank_position(&current_level->player_starting_position);
 
     while(1) {
         update_input();

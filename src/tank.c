@@ -39,8 +39,6 @@ uint8_t init_tank(uint8_t tile_index) {
     body_orientation = NORTH;
     turret_orientation = NORTH;
     animation_frame_counter = 0;
-    position.x = 5 * TILE_SIZE; // TODO: starting position should be handled by the current level
-    position.y = 7 * TILE_SIZE;
     movement_destination = position;
     set_sprite_data(tile_index, tank_body_TILE_COUNT, tank_body_tiles);
     set_sprite_data(tank_body_TILE_COUNT, tank_turret_TILE_COUNT, tank_turret_tiles);
@@ -208,7 +206,7 @@ void rotate_turret_left(void) {
 State handle_idle_state(void) {
     if (up_pressed()) {
         start_move_forward();
-        if (is_tile_clear(movement_destination) && no_enemy_present(&test_level, movement_destination)) {
+        if (is_tile_clear(movement_destination) && no_enemy_present(current_level, movement_destination)) {
             return MOVING;
         } else {
             movement_destination = position;
@@ -216,7 +214,7 @@ State handle_idle_state(void) {
         }
     } else if (down_pressed()) {
         start_move_backward();
-        if (is_tile_clear(movement_destination) && no_enemy_present(&test_level, movement_destination)) {
+        if (is_tile_clear(movement_destination) && no_enemy_present(current_level, movement_destination)) {
             return MOVING;
         } else {
             movement_destination = position;
@@ -298,7 +296,7 @@ Point8* get_tank_position(void) {
     return &position;
 }
 
-void set_tank_position(Point8* pos) {
+void set_tank_position(const Point8* pos) {
     position.x = pos->x * TILE_SIZE;
     position.y = pos->y * TILE_SIZE;
 }
