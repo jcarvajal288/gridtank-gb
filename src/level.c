@@ -10,7 +10,7 @@
 #define SCREEN_TILE_WIDTH 20
 #define CLEAR_TILESET_TILE 0x02
 
-Level* current_level = &test_level;
+const Level* current_level = &test_level;
 
 
 unsigned char get_tile_index(uint8_t x, uint8_t y) {
@@ -35,7 +35,7 @@ bool is_tile_clear(Point8 tile) {
 }
 
 
-bool no_enemy_present(Level* level, Point8 tile) {
+bool no_enemy_present(const Level* level, Point8 tile) {
     uint8_t tile_x = tile.x;
     uint8_t tile_y = tile.y;
     for(Enemy *enemy = level->enemies, *end = level->enemies + level->enemy_count; enemy < end; enemy++) { 
